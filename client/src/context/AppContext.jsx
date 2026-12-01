@@ -1,14 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { data, useNavigate } from "react-router-dom";
-import { dummyProducts } from "../assets/assets";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import axios from "axios";
+import { AppContext } from './AppContextDefinition.jsx';
 
 axios.defaults.withCredentials = true;
 // axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL;
 axios.defaults.baseURL = '';
-
-export const AppContext = createContext();
 
 export const AppContextProvider = ({children})=> {
 
@@ -50,7 +48,7 @@ export const AppContextProvider = ({children})=> {
     } else {
       setUser(null);
     }
-  } catch (error) {
+  } catch {
     setUser(null);
   } finally {
     setAuthLoading(false);
@@ -178,7 +176,7 @@ useEffect(() => {
   };
 
   updateCart();
-}, [cartItems]);
+}, [cartItems, user]);
 
     const value = {
       navigate,
@@ -208,7 +206,4 @@ useEffect(() => {
     return <AppContext.Provider value={value}>
       {children}
     </AppContext.Provider>
-}
-export const useAppContext = ()=>{
-    return useContext(AppContext)
 }

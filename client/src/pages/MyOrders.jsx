@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from 'react'
-import { useAppContext } from '../context/AppContext'
-import { dummyOrders } from '../assets/assets'
+import React, { useEffect, useState, useCallback } from 'react'
+import { useAppContext } from '../context/useAppContext.js'
 
 const MyOrders = () => {
 
     const[myOrders, setMyOrders] = useState([])
     const {currency, axios, user} = useAppContext()
 
-    const fetchMyOrders = async()=>{
+    const fetchMyOrders = useCallback(async()=>{
         try {
             const {data} = await axios.get('/api/order/user');
             if(data.success){
@@ -16,12 +15,12 @@ const MyOrders = () => {
         } catch (error) {
             console.log(error);
         }
-    }
+    }, [axios])
     useEffect(()=>{
         if(user){
             fetchMyOrders()
         }
-    },[user])
+    },[user, fetchMyOrders])
 
 
   return (

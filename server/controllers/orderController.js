@@ -75,3 +75,48 @@ export const getAllOrders = async(req,res)=>{
         res.json({ success: false, message: error.message})
     }
 }
+
+// Update order status: /api/order/status
+export const updateOrderStatus = async (req, res) => {
+  try {
+    const { orderId, status } = req.body;
+
+    const allowedStatuses = [
+      "Order Placed",
+      "Processing",
+      "Shipped",
+      "Delivered"
+    ];
+
+    if (!orderId || !allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid order ID or status"
+      });
+    }
+
+    const order = await Order.findById(orderId);
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found"
+      });
+    }
+
+    order.status = status;
+    await order.save();
+
+    return res.json({
+      success: true,
+      message: "Order status updated successfully",
+      order
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
