@@ -1,15 +1,16 @@
+
 import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'user',
+    ref: "user",
     required: true
   },
   items: [{
     product: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'product',
+      ref: "product",
       required: true
     },
     quantity: { type: Number, required: true }
@@ -17,14 +18,16 @@ const orderSchema = new mongoose.Schema({
   amount: { type: Number, required: true },
   address: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'address',
+    ref: "address",
     required: true
   },
-  status: { type: String, default: 'Order Placed' },
+  status: {
+    type: String,
+    enum: ["Order Placed", "Processing", "Shipped", "Delivered"],
+    default: "Order Placed"
+  },
   paymentType: { type: String, required: true },
   isPaid: { type: Boolean, default: false }
 }, { timestamps: true });
 
-export default mongoose.model('order', orderSchema);
-
-
+export default mongoose.model("order", orderSchema);

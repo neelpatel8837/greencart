@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { assets } from '../assets/assets'
-import { useAppContext } from '../context/AppContext'
+import { useAppContext } from '../context/useAppContext.js'
 import toast from 'react-hot-toast'
 
 const InputField =({type, placeholder, name, handleChange, address})=>(
@@ -57,7 +57,7 @@ const AddAddress = () => {
             if(!user){
                 navigate('/cart')
             }
-        },[])
+        },[user, navigate])
 
   return (
     <div className='mt-16 pb-16'>

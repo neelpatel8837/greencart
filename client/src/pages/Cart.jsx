@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react"
-import { useAppContext } from "../context/AppContext"
-import { assets, dummyAddress } from "../assets/assets"
+import { useEffect, useState, useCallback } from "react"
+import { useAppContext } from "../context/useAppContext.js"
+import { assets } from "../assets/assets"
 import toast from "react-hot-toast"
 
 const Cart = () => {
-    const {products, cartItems, currency, removeFromCart, getCartCount, updateCartItem, navigate, getCartAmount, axios, user, setCartItems} = useAppContext()
+    const {products, cartItems, currency, removeFromCart, getCartCount, navigate, getCartAmount, axios, user, setCartItems} = useAppContext()
     const [cartArray, setCartArray] = useState([])
     const [addresses, setAddresses] = useState([])
     const [showAddress, setShowAddress] = useState(false)
     const [selectedAddress, setSelectedAddress] = useState(null)
     const [paymentOption, setPaymentOption] = useState("COD")
 
-    const getCart = ()=>{
+    const getCart = useCallback(()=>{
         let tempArray = []
         for (const key in cartItems){
             const product = products.find((item)=>item._id === key)
@@ -19,10 +19,10 @@ const Cart = () => {
             tempArray.push(product)
         }
         setCartArray(tempArray)
-    }
+    }, [products, cartItems])
 
 
-    const getUserAddress = async()=>{
+    const getUserAddress = useCallback(async()=>{
         try {
             const {data} = await axios.get('/api/address/get');
             if(data.success){
@@ -36,7 +36,7 @@ const Cart = () => {
         } catch (error) {
             toast.error(error.message)
         }
-    }
+    }, [axios])
     
 
     const placeOrder = async ()=> {
@@ -69,13 +69,13 @@ const Cart = () => {
         if(products.length > 0 && cartItems){
             getCart()
         }
-    },[products, cartItems])
+    },[products, cartItems, getCart])
 
     useEffect(()=>{
         if(user){
             getUserAddress()
         }
-    },[user])
+    },[user, getUserAddress])
 
     return products.length > 0 && cartItems ? (
         <div className="flex flex-col md:flex-row mt-16">
@@ -137,7 +137,7 @@ const Cart = () => {
                         </button>
                         {showAddress && (
                             <div className="absolute top-12 py-1 bg-white border border-gray-300 text-sm w-full">
-                                {addresses.map((address, index)=>( <p onClick={() => {setSelectedAddress(address); setShowAddress(false)}}className="text-gray-500 p-2 hover:bg-gray-100">
+                                {addresses.map((address)=>( <p onClick={() => {setSelectedAddress(address); setShowAddress(false)}}className="text-gray-500 p-2 hover:bg-gray-100">
                                     {address.street}, {address.city}, {address.state}, {address.country}
                                 </p>
                             ))}

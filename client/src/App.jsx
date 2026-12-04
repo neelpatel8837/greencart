@@ -5,7 +5,7 @@ import Home from './pages/Home'
 import { Toaster  } from "react-hot-toast";
 import Footer from './components/Footer'
 import Login from './components/Login'
-import { useAppContext } from './context/AppContext'
+import { useAppContext } from './context/useAppContext.js'
 import AllProducts from './pages/AllProducts'
 import ProductCategory from './pages/ProductCategory'
 import ProductDetails from './pages/ProductDetails'
